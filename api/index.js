@@ -82,11 +82,16 @@ async function ensureTable(client) {
         usia VARCHAR(10) NOT NULL,
         sekolah VARCHAR(150),
         wa VARCHAR(50) NOT NULL,
+        trial_interest VARCHAR(20) DEFAULT '-',
         math INT NOT NULL,
         coding INT NOT NULL,
         design INT NOT NULL,
         dominan VARCHAR(20) NOT NULL
       );
+    `;
+    await client`
+      ALTER TABLE participants
+      ADD COLUMN IF NOT EXISTS trial_interest VARCHAR(20) DEFAULT '-';
     `;
     dbInitialized = true;
     console.log('Neon DB participants table verified/created successfully.');
@@ -165,7 +170,7 @@ app.get('/api/health', async (req, res) => {
 // 2. Submit Participant Assessment
 app.post('/api/submit', async (req, res) => {
   try {
-    const { nama, usia, sekolah, wa, math, coding, design, dominan, tanggal } = req.body;
+    const { nama, usia, sekolah, wa, trial_interest, trialInterest, math, coding, design, dominan, tanggal } = req.body;
 
     if (!nama || !usia || !wa || dominan === undefined) {
       return res.status(400).json({ success: false, message: 'Data yang dikirim tidak lengkap.' });
@@ -176,14 +181,15 @@ app.post('/api/submit', async (req, res) => {
       month: 'long',
       year: 'numeric'
     });
+    const entryTrial = (trial_interest || trialInterest || '-').toString().slice(0, 20);
 
     const client = getSql();
 
     if (client && typeof client === 'function') {
       await ensureTable(client);
       const result = await client`
-        INSERT INTO participants (tanggal, nama, usia, sekolah, wa, math, coding, design, dominan)
-        VALUES (${entryTanggal}, ${nama}, ${String(usia)}, ${sekolah || 'Tidak Dicantumkan'}, ${wa}, ${Number(math)}, ${Number(coding)}, ${Number(design)}, ${dominan})
+        INSERT INTO participants (tanggal, nama, usia, sekolah, wa, trial_interest, math, coding, design, dominan)
+        VALUES (${entryTanggal}, ${nama}, ${String(usia)}, ${sekolah || 'Tidak Dicantumkan'}, ${wa}, ${entryTrial}, ${Number(math)}, ${Number(coding)}, ${Number(design)}, ${dominan})
         RETURNING id, created_at;
       `;
       const inserted = result[0];
@@ -203,6 +209,7 @@ app.post('/api/submit', async (req, res) => {
         usia: String(usia),
         sekolah: sekolah || 'Tidak Dicantumkan',
         wa,
+        trial_interest: entryTrial,
         math: Number(math),
         coding: Number(coding),
         design: Number(design),
@@ -242,7 +249,7 @@ app.get('/api/admin/participants', requireAdmin, async (req, res) => {
     if (client && typeof client === 'function') {
       await ensureTable(client);
       const rows = await client`
-        SELECT id, tanggal, nama, usia, sekolah, wa, math, coding, design, dominan, created_at
+        SELECT id, tanggal, nama, usia, sekolah, wa, trial_interest, math, coding, design, dominan, created_at
         FROM participants
         ORDER BY id DESC;
       `;

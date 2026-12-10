@@ -488,11 +488,20 @@
       grid-template-columns: 1fr;
       gap: 16px;
     }
+    .form-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
     @media (min-width: 640px) {
       .form-grid-2col {
-        display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 16px;
+        align-items: start;
+      }
+      .form-grid-2col .form-group {
+        height: 100%;
+        justify-content: flex-end;
       }
     }
     .form-group {
@@ -506,6 +515,28 @@
       color: var(--color-text);
       margin-bottom: 7px;
       letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+    .form-label-compact {
+      font-size: clamp(11.5px, 1.65vw, 12.5px);
+    }
+    .form-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding-right: 38px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23645D78' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 13px center;
+      background-size: 16px;
+      cursor: pointer;
+    }
+    .form-select.is-placeholder {
+      color: var(--color-text-light);
+    }
+    .form-select option {
+      color: var(--color-text);
+      background: var(--color-surface);
     }
     .form-input {
       width: 100%;
@@ -1143,7 +1174,7 @@
           </div>
         </div>
         <h1 class="section-title" style="margin-bottom:10px;">Kenali Minat<br>Belajar Anak</h1>
-        <p class="section-sub">Kenali kecenderungan minat belajar hanya dalam 2–3 menit melalui Mini Interest Assessment dari Algonova.</p>
+        <p class="section-sub">Kenali kecenderungan minat belajar hanya dalam 3–4 menit melalui Mini Interest Assessment dari Algonova.</p>
       </div>
 
       <!-- 3 CATEGORY CARDS -->
@@ -1223,7 +1254,7 @@
           Mulai Assessment
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
-        <p style="text-align:center;font-size:12px;color:var(--color-text-light);margin-top:8px;">Hanya sekitar 2–3 menit</p>
+        <p style="text-align:center;font-size:12px;color:var(--color-text-light);margin-top:8px;">Hanya sekitar 3–4 menit</p>
       </div>
 
       <a href="https://wa.me/6281269885255?text=Halo%20Algonova%2C%20saya%20ingin%20bertanya%20tentang%20Learning%20Assessment." target="_blank" class="btn btn-outline-neutral btn-full" style="font-size:13.5px;padding:12px 18px;text-align:center;">
@@ -1257,7 +1288,7 @@
           <div style="width:5px;height:24px;background:var(--color-primary);border-radius:99px;"></div>
           <h2 style="font-size:18px;font-weight:700;color:var(--color-text);letter-spacing:-0.02em;">Profil Peserta</h2>
         </div>
-        <p style="font-size:13.5px;color:var(--color-text-muted);margin-bottom:22px;line-height:1.55;padding-left:15px;">Lengkapi informasi singkat sebelum memulai 10 pertanyaan assessment minatmu.</p>
+        <p style="font-size:13.5px;color:var(--color-text-muted);margin-bottom:22px;line-height:1.55;padding-left:15px;">Lengkapi informasi singkat sebelum memulai 15 pertanyaan assessment minatmu.</p>
 
         <div class="form-grid">
           <!-- Nama Lengkap -->
@@ -1284,10 +1315,23 @@
             </div>
           </div>
 
-          <!-- Nama Sekolah -->
-          <div class="form-group">
-            <label class="form-label" for="input-sekolah">Nama Sekolah</label>
-            <input type="text" id="input-sekolah" class="form-input" placeholder="Contoh: SD Fransiskus 2" oninput="validateForm()" />
+          <!-- Responsive 2 Column: Nama Sekolah & Tertarik Trial Class -->
+          <div class="form-grid-2col">
+            <!-- Nama Sekolah -->
+            <div class="form-group">
+              <label class="form-label" for="input-sekolah">Nama Sekolah</label>
+              <input type="text" id="input-sekolah" class="form-input" placeholder="Contoh: SD Fransiskus 2" oninput="validateForm()" />
+            </div>
+
+            <!-- Tertarik Trial Class -->
+            <div class="form-group">
+              <label class="form-label form-label-compact" for="input-trial">Tertarik untuk Trial Class di Branch Algonova <span style="color:var(--color-primary);">*</span></label>
+              <select id="input-trial" class="form-input form-select is-placeholder" onchange="validateForm()">
+                <option value="" selected disabled>Pilih jawaban</option>
+                <option value="Iya">Iya</option>
+                <option value="Tidak">Tidak</option>
+              </select>
+            </div>
           </div>
 
           <!-- PRIVACY NOTE -->
@@ -1308,7 +1352,7 @@
         Lanjut ke Assessment
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
-      <p style="text-align:center;font-size:12px;color:var(--color-text-light);margin-top:8px;">10 pertanyaan pilihan ganda — sekitar 2–3 menit</p>
+      <p style="text-align:center;font-size:12px;color:var(--color-text-light);margin-top:8px;">15 pertanyaan pilihan ganda — sekitar 3–4 menit</p>
     </div>
   </div><!-- end view-profile -->
 
@@ -1320,21 +1364,21 @@
         <span id="quiz-prev-label">Sebelumnya</span>
       </button>
       <div style="text-align:right;">
-        <div style="font-size:13px;font-weight:700;color:var(--color-text-muted);" id="quiz-progress-label">Pertanyaan 1 dari 10</div>
-        <div style="font-size:11.5px;color:var(--color-text-light);" id="quiz-pct-label">10% Selesai</div>
+        <div style="font-size:13px;font-weight:700;color:var(--color-text-muted);" id="quiz-progress-label">Pertanyaan 1 dari 15</div>
+        <div style="font-size:11.5px;color:var(--color-text-light);" id="quiz-pct-label">7% Selesai</div>
       </div>
     </header>
 
     <div class="container">
       <!-- PROGRESS BAR -->
       <div style="height:7px;background:var(--color-border);border-radius:99px;margin-bottom:18px;overflow:hidden;">
-        <div id="quiz-progress-bar" style="height:100%;background:linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);border-radius:99px;transition:width 0.35s ease;width:10%;"></div>
+        <div id="quiz-progress-bar" style="height:100%;background:linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);border-radius:99px;transition:width 0.35s ease;width:6.67%;"></div>
       </div>
 
       <!-- SUB HEADER -->
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
         <div style="font-size:13px;font-weight:500;color:var(--color-text-muted);">Peserta: <span id="quiz-participant-name" style="font-weight:700;color:var(--color-text);"></span></div>
-        <div class="badge-pill" style="font-size:11px;padding:4px 12px;" id="quiz-qnum-badge">Q1 / 10</div>
+        <div class="badge-pill" style="font-size:11px;padding:4px 12px;" id="quiz-qnum-badge">Q1 / 15</div>
       </div>
 
       <!-- QUESTION CARD -->
@@ -1515,8 +1559,8 @@
 
 // ---- STATE ----
 const state = {
-  peserta: { nama: '', usia: '', sekolah: '', wa: '' },
-  answers: new Array(10).fill(null), // 0-3 (A=0,B=1,C=2,D=3)
+  peserta: { nama: '', usia: '', sekolah: '', wa: '', trialInterest: '' },
+  answers: new Array(15).fill(null), // 0-3 (A=0,B=1,C=2,D=3)
   currentQ: 0,
   result: null,
   adminData: [],
@@ -1614,6 +1658,51 @@ const QUESTIONS = [
       "Design",
       "Belum tahu, ingin mencoba semuanya"
     ]
+  },
+  {
+    q: "Saat mengerjakan tugas kelompok di sekolah, bagian mana yang paling ingin kamu kerjakan?",
+    opts: [
+      "Menghitung data, menyusun urutan, atau memecahkan bagian yang sulit",
+      "Mengatur alat digital, membuat presentasi interaktif, atau menguji cara kerjanya",
+      "Menghias, menata tampilan, dan membuat poster atau visualnya jadi keren",
+      "Membantu di bagian mana saja yang sedang dibutuhkan teman-teman"
+    ]
+  },
+  {
+    q: "Jika mendapat hadiah perlengkapan belajar baru, kamu paling senang menerima...",
+    opts: [
+      "Buku teka-teki logika, rubik, atau permainan strategi",
+      "Kit robotik, perangkat coding, atau akses membuat game sendiri",
+      "Alat gambar digital, tablet ilustrasi, atau set perlengkapan seni",
+      "Beragam perlengkapan seru yang bisa dipakai untuk mencoba banyak hal"
+    ]
+  },
+  {
+    q: "Kalau sekolah mengadakan lomba seru, kamu paling tertarik ikut lomba apa?",
+    opts: [
+      "Olimpiade matematika, catur, atau lomba cepat tepat logika",
+      "Lomba membuat game, robotik, atau proyek teknologi",
+      "Lomba menggambar, desain poster, atau animasi kreatif",
+      "Lomba campuran yang menantang berbagai keterampilan sekaligus"
+    ]
+  },
+  {
+    q: "Saat belajar sesuatu yang baru, cara mana yang paling membuatmu cepat paham?",
+    opts: [
+      "Mencari pola, rumus, atau aturan mainnya secara teratur",
+      "Langsung mencoba praktik langkah demi langkah di komputer",
+      "Melihat contoh gambar, warna, dan bentuk visualnya",
+      "Mencoba kombinasi berbagai cara agar lebih seru"
+    ]
+  },
+  {
+    q: "Bayangkan 5 tahun lagi kamu punya karya terkenal, karya seperti apa yang paling kamu banggakan?",
+    opts: [
+      "Menemukan cara cerdas untuk memecahkan tantangan sulit dengan logika",
+      "Menciptakan aplikasi atau game seru yang dimainkan banyak orang",
+      "Membuat karakter, komik, atau desain visual yang menginspirasi banyak orang",
+      "Menghasilkan berbagai karya keren yang menggabungkan banyak keahlian"
+    ]
   }
 ];
 
@@ -1706,7 +1795,14 @@ function validateForm() {
     inputWa.classList.remove('invalid');
   }
 
-  const allFilled = nama.length > 0 && usiaVal !== '' && !isNaN(usia) && usia >= 2 && usia <= 18 && wa.length > 0 && waValid && consent;
+  // Trial Class dropdown styling
+  const trialSelect = document.getElementById('input-trial');
+  const trialVal = trialSelect ? trialSelect.value : '';
+  if (trialSelect) {
+    trialSelect.classList.toggle('is-placeholder', !trialVal);
+  }
+
+  const allFilled = nama.length > 0 && usiaVal !== '' && !isNaN(usia) && usia >= 2 && usia <= 18 && wa.length > 0 && waValid && trialVal !== '' && consent;
   document.getElementById('btn-submit-profile').disabled = !allFilled;
 }
 
@@ -1715,9 +1811,10 @@ function submitProfile() {
   const usia = document.getElementById('input-usia').value.trim();
   const sekolah = document.getElementById('input-sekolah').value.trim() || 'Tidak Dicantumkan';
   const wa = document.getElementById('input-wa').value.trim();
+  const trialInterest = document.getElementById('input-trial').value || '-';
 
-  state.peserta = { nama, usia, sekolah, wa };
-  state.answers = new Array(10).fill(null);
+  state.peserta = { nama, usia, sekolah, wa, trialInterest };
+  state.answers = new Array(QUESTIONS.length).fill(null);
   state.currentQ = 0;
 
   renderQuiz();
@@ -1728,13 +1825,15 @@ function submitProfile() {
 function renderQuiz() {
   const q = state.currentQ;
   const total = QUESTIONS.length;
+  const pctDone = Math.round(((q + 1) / total) * 100);
+  const barWidth = ((q + 1) / total) * 100;
 
   // Header
   document.getElementById('quiz-progress-label').textContent = `Pertanyaan ${q + 1} dari ${total}`;
-  document.getElementById('quiz-pct-label').textContent = `${(q + 1) * 10}% Selesai`;
-  document.getElementById('quiz-progress-bar').style.width = `${(q + 1) * 10}%`;
+  document.getElementById('quiz-pct-label').textContent = `${pctDone}% Selesai`;
+  document.getElementById('quiz-progress-bar').style.width = `${barWidth}%`;
   document.getElementById('quiz-participant-name').textContent = state.peserta.nama;
-  document.getElementById('quiz-qnum-badge').textContent = `Q${q + 1} / 10`;
+  document.getElementById('quiz-qnum-badge').textContent = `Q${q + 1} / ${total}`;
 
   // Prev button
   const prevLabel = document.getElementById('quiz-prev-label');
@@ -1744,8 +1843,8 @@ function renderQuiz() {
   document.getElementById('quiz-q-number').textContent = `Pertanyaan ${q + 1}`;
   document.getElementById('quiz-q-text').textContent = QUESTIONS[q].q;
 
-  // Next button label: On Question 10, says "Kirim Jawaban"
-  document.getElementById('btn-quiz-next-label').textContent = q === 9 ? 'Kirim Jawaban' : 'Lanjut';
+  // Next button label: On the last question, says "Kirim Jawaban"
+  document.getElementById('btn-quiz-next-label').textContent = q === total - 1 ? 'Kirim Jawaban' : 'Lanjut';
 
   // Options
   const optContainer = document.getElementById('quiz-options');
@@ -1785,8 +1884,8 @@ function quizPrev() {
 
 async function quizNext() {
   if (state.answers[state.currentQ] === null) return;
-  if (state.currentQ === 9) {
-    // Selesai 10 pertanyaan! Hitung & kirim jawaban
+  if (state.currentQ === QUESTIONS.length - 1) {
+    // Selesai semua pertanyaan! Hitung & kirim jawaban
     calculateResult();
     await saveSubmissionData();
     // Tampilkan layar Terima Kasih untuk peserta
@@ -1837,6 +1936,7 @@ async function saveSubmissionData() {
     usia: state.peserta.usia,
     sekolah: state.peserta.sekolah,
     wa: state.peserta.wa,
+    trial_interest: state.peserta.trialInterest || '-',
     math: state.result.pct.MATH,
     coding: state.result.pct.CODING,
     design: state.result.pct.DESIGN,
@@ -1873,16 +1973,30 @@ function formatDateID(date) {
   return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // ---- RESET ----
 function resetAssessment() {
-  state.peserta = { nama:'', usia:'', sekolah:'', wa:'' };
-  state.answers = new Array(10).fill(null);
+  state.peserta = { nama:'', usia:'', sekolah:'', wa:'', trialInterest:'' };
+  state.answers = new Array(QUESTIONS.length).fill(null);
   state.currentQ = 0;
   state.result = null;
   document.getElementById('input-nama').value = '';
   document.getElementById('input-usia').value = '';
   document.getElementById('input-sekolah').value = '';
   document.getElementById('input-wa').value = '';
+  const trialSelect = document.getElementById('input-trial');
+  if (trialSelect) {
+    trialSelect.value = '';
+    trialSelect.classList.add('is-placeholder');
+  }
   document.getElementById('input-consent').checked = false;
   document.getElementById('btn-submit-profile').disabled = true;
   goTo('view-landing');
@@ -1917,7 +2031,7 @@ document.querySelectorAll('.modal-overlay').forEach(overlay => {
 =================================================================== */
 function openAdminAuthModal() {
   const token = sessionStorage.getItem('algonova_admin_token');
-  if (token === 'abingdanadiks123') {
+  if (token) {
     // Sudah login di sesi ini, langsung masuk ke dashboard
     goToAdminDashboard();
     return;
@@ -1943,26 +2057,27 @@ async function submitAdminLogin() {
     return;
   }
 
-  // Verifikasi ke backend atau fallback lokal
   let isValid = false;
+  let serverReachable = false;
   try {
     const res = await fetch('/api/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password: pass })
     });
+    serverReachable = true;
     const data = await res.json();
     if (res.ok && data.success) {
       isValid = true;
     }
   } catch (e) {
-    // Fallback verifikasi lokal jika server offline
-    if (pass === 'abingdanadiks123') {
+    // Fallback verifikasi lokal hanya jika server offline (mis. dibuka langsung via file://)
+    if (!serverReachable && window.location.protocol === 'file:' && pass === 'abingdanadiks123') {
       isValid = true;
     }
   }
 
-  if (isValid || pass === 'abingdanadiks123') {
+  if (isValid) {
     sessionStorage.setItem('algonova_admin_token', pass);
     closeModal('modal-admin-auth');
     goToAdminDashboard();
@@ -1985,7 +2100,11 @@ async function goToAdminDashboard() {
 }
 
 async function loadAdminData() {
-  const pass = sessionStorage.getItem('algonova_admin_token') || 'abingdanadiks123';
+  const pass = sessionStorage.getItem('algonova_admin_token') || '';
+  if (!pass) {
+    openAdminAuthModal();
+    return;
+  }
   let participants = [];
   let apiSuccess = false;
   let storageMode = 'local';
@@ -1994,6 +2113,12 @@ async function loadAdminData() {
     const res = await fetch('/api/admin/participants', {
       headers: { 'x-admin-password': pass }
     });
+    if (res.status === 401) {
+      sessionStorage.removeItem('algonova_admin_token');
+      showToast('Sesi admin tidak valid, silakan login ulang.');
+      goTo('view-landing');
+      return;
+    }
     if (res.ok) {
       const json = await res.json();
       if (json.success && Array.isArray(json.data)) {
@@ -2096,28 +2221,38 @@ function renderAdminTableFromData(data) {
   let rows = data.map((d) => {
     const waClean = (d.wa || '').replace(/[^0-9]/g, '');
     const waLink = waClean.startsWith('0') ? '62' + waClean.slice(1) : waClean;
+    const trialVal = d.trial_interest || '-';
+    const safeId = Number(d.id) || 0;
+    const trialBadgeStyle = trialVal === 'Iya'
+      ? 'background:#F0FDF4;color:#15803D;border:1px solid #BBF7D0;'
+      : trialVal === 'Tidak'
+        ? 'background:#F3F4F6;color:#4B5563;border:1px solid #E5E7EB;'
+        : 'background:var(--color-bg);color:var(--color-text-light);border:1px solid var(--color-border);';
 
     return `
       <tr>
         <td>
-          <div style="font-weight:700;color:var(--color-text);font-size:13.5px;">${d.nama}</div>
-          <a href="https://wa.me/${waLink}" target="_blank" style="font-size:11.5px;color:var(--color-wa);display:inline-flex;align-items:center;gap:4px;font-weight:600;">
+          <div style="font-weight:700;color:var(--color-text);font-size:13.5px;">${escapeHtml(d.nama)}</div>
+          <a href="https://wa.me/${encodeURIComponent(waLink)}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;color:var(--color-wa);display:inline-flex;align-items:center;gap:4px;font-weight:600;">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            ${d.wa}
+            ${escapeHtml(d.wa)}
           </a>
         </td>
-        <td style="text-align:center;color:var(--color-text-muted);white-space:nowrap;font-weight:500;">${d.usia} thn</td>
-        <td style="color:var(--color-text);font-size:12.5px;">${d.sekolah}</td>
+        <td style="text-align:center;color:var(--color-text-muted);white-space:nowrap;font-weight:500;">${escapeHtml(d.usia)} thn</td>
+        <td style="color:var(--color-text);font-size:12.5px;">${escapeHtml(d.sekolah)}</td>
         <td style="text-align:center;">
-          <span class="badge-pill" style="font-size:10.5px;padding:3px 9px;">${d.dominan}</span>
+          <span style="display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;${trialBadgeStyle}">${escapeHtml(trialVal)}</span>
         </td>
-        <td style="font-size:11.5px;color:var(--color-text-muted);white-space:nowrap;">${d.tanggal}</td>
+        <td style="text-align:center;">
+          <span class="badge-pill" style="font-size:10.5px;padding:3px 9px;">${escapeHtml(d.dominan)}</span>
+        </td>
+        <td style="font-size:11.5px;color:var(--color-text-muted);white-space:nowrap;">${escapeHtml(d.tanggal)}</td>
         <td style="text-align:center;white-space:nowrap;">
-          <button class="btn-action-view" onclick="openParticipantDetail(${d.id})">
+          <button class="btn-action-view" onclick="openParticipantDetail(${safeId})">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             Detail & Cetak
           </button>
-          <button onclick="deleteParticipantEntry(${d.id})" class="btn-delete-row" style="margin-left:4px;" title="Hapus">
+          <button onclick="deleteParticipantEntry(${safeId})" class="btn-delete-row" style="margin-left:4px;" title="Hapus">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
           </button>
         </td>
@@ -2133,6 +2268,7 @@ function renderAdminTableFromData(data) {
             <th>Peserta</th>
             <th style="text-align:center;">Usia</th>
             <th>Sekolah</th>
+            <th style="text-align:center;">Trial Class</th>
             <th style="text-align:center;">Hasil</th>
             <th>Tanggal</th>
             <th style="text-align:center;">Aksi</th>
@@ -2155,20 +2291,26 @@ function openParticipantDetail(id) {
 
   state.selectedParticipant = p;
 
-  const dominant = (p.dominan || 'MATH').toUpperCase();
-  const profile = PROFILES[dominant] || PROFILES.MATH;
+  const rawDominant = (p.dominan || 'MATH').toUpperCase();
+  const dominant = PROFILES[rawDominant] ? rawDominant : 'MATH';
+  const profile = PROFILES[dominant];
 
   document.getElementById('admin-detail-title').textContent = `Hasil untuk ${p.nama}`;
+
+  const safeMath = Math.max(0, Math.min(100, Number(p.math) || 0));
+  const safeCoding = Math.max(0, Math.min(100, Number(p.coding) || 0));
+  const safeDesign = Math.max(0, Math.min(100, Number(p.design) || 0));
 
   const detailContent = document.getElementById('admin-detail-content');
   detailContent.innerHTML = `
     <!-- META INFO -->
     <div style="background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
       <div>
-        <span style="font-weight:700;color:var(--color-text);">${p.nama}</span>
-        <span style="color:var(--color-text-muted);font-size:12.5px;"> • ${p.usia} Tahun • ${p.sekolah}</span>
+        <span style="font-weight:700;color:var(--color-text);">${escapeHtml(p.nama)}</span>
+        <span style="color:var(--color-text-muted);font-size:12.5px;"> • ${escapeHtml(p.usia)} Tahun • ${escapeHtml(p.sekolah)}</span>
+        <div style="font-size:12px;color:var(--color-text-muted);margin-top:3px;">Trial Class Branch Algonova: <strong style="color:var(--color-text);">${escapeHtml(p.trial_interest || '-')}</strong></div>
       </div>
-      <span style="font-size:12px;color:var(--color-text-light);">${p.tanggal}</span>
+      <span style="font-size:12px;color:var(--color-text-light);">${escapeHtml(p.tanggal)}</span>
     </div>
 
     <!-- 1. HERO RESULT CARD -->
@@ -2198,23 +2340,23 @@ function openParticipantDetail(id) {
         <div class="chart-row">
           <div class="chart-label-row">
             <span class="chart-label ${dominant === 'MATH' ? 'dominant' : ''}">Math</span>
-            <span class="chart-val ${dominant === 'MATH' ? 'dominant' : ''}">${p.math}%</span>
+            <span class="chart-val ${dominant === 'MATH' ? 'dominant' : ''}">${safeMath}%</span>
           </div>
-          <div class="chart-track"><div class="chart-fill ${dominant === 'MATH' ? 'dominant' : ''}" style="width:${p.math}%;"></div></div>
+          <div class="chart-track"><div class="chart-fill ${dominant === 'MATH' ? 'dominant' : ''}" style="width:${safeMath}%;"></div></div>
         </div>
         <div class="chart-row">
           <div class="chart-label-row">
             <span class="chart-label ${dominant === 'CODING' ? 'dominant' : ''}">Coding</span>
-            <span class="chart-val ${dominant === 'CODING' ? 'dominant' : ''}">${p.coding}%</span>
+            <span class="chart-val ${dominant === 'CODING' ? 'dominant' : ''}">${safeCoding}%</span>
           </div>
-          <div class="chart-track"><div class="chart-fill ${dominant === 'CODING' ? 'dominant' : ''}" style="width:${p.coding}%;"></div></div>
+          <div class="chart-track"><div class="chart-fill ${dominant === 'CODING' ? 'dominant' : ''}" style="width:${safeCoding}%;"></div></div>
         </div>
         <div class="chart-row">
           <div class="chart-label-row">
             <span class="chart-label ${dominant === 'DESIGN' ? 'dominant' : ''}">Design</span>
-            <span class="chart-val ${dominant === 'DESIGN' ? 'dominant' : ''}">${p.design}%</span>
+            <span class="chart-val ${dominant === 'DESIGN' ? 'dominant' : ''}">${safeDesign}%</span>
           </div>
-          <div class="chart-track"><div class="chart-fill ${dominant === 'DESIGN' ? 'dominant' : ''}" style="width:${p.design}%;"></div></div>
+          <div class="chart-track"><div class="chart-fill ${dominant === 'DESIGN' ? 'dominant' : ''}" style="width:${safeDesign}%;"></div></div>
         </div>
       </div>
     </div>
@@ -2273,7 +2415,11 @@ function getParticipantWALink(p, dominant) {
 async function deleteParticipantEntry(id) {
   if (!confirm('Hapus data peserta ini? Tindakan ini tidak dapat dibatalkan.')) return;
 
-  const pass = sessionStorage.getItem('algonova_admin_token') || 'abingdanadiks123';
+  const pass = sessionStorage.getItem('algonova_admin_token') || '';
+  if (!pass) {
+    openAdminAuthModal();
+    return;
+  }
 
   // 1. Hapus dari Neon DB via API
   try {
@@ -2297,7 +2443,11 @@ async function deleteParticipantEntry(id) {
 async function clearAllAdmin() {
   if (!confirm('PERINGATAN: Hapus SEMUA data peserta? Tindakan ini tidak dapat dibatalkan.')) return;
 
-  const pass = sessionStorage.getItem('algonova_admin_token') || 'abingdanadiks123';
+  const pass = sessionStorage.getItem('algonova_admin_token') || '';
+  if (!pass) {
+    openAdminAuthModal();
+    return;
+  }
 
   try {
     await fetch('/api/admin/clear-all', {
@@ -2319,9 +2469,10 @@ function exportAdminCSV() {
     showToast('Tidak ada data peserta untuk diekspor.');
     return;
   }
-  const header = 'Tanggal,Nama,Usia,Sekolah,Nomor WA,Math (%),Coding (%),Design (%),Dominan';
+  const header = 'Tanggal,Nama,Usia,Sekolah,Nomor WA,Trial Class Branch Algonova,Math (%),Coding (%),Design (%),Dominan';
+  const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
   const rows = data.map(d =>
-    `"${d.tanggal}","${d.nama}","${d.usia}","${d.sekolah}","${d.wa}","${d.math}","${d.coding}","${d.design}","${d.dominan}"`
+    [d.tanggal, d.nama, d.usia, d.sekolah, d.wa, d.trial_interest || '-', d.math, d.coding, d.design, d.dominan].map(csvCell).join(',')
   );
   const csv = [header, ...rows].join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -2522,7 +2673,7 @@ async function renderCanvasJPEG(participant) {
 
   ctx.fillStyle = C_MUTED;
   ctx.font = '400 15px Plus Jakarta Sans, sans-serif';
-  ctx.fillText('Total persentase 100% dari 10 indikator jawaban', cardX + 45, chartCardY + 70);
+  ctx.fillText(`Total persentase 100% dari ${QUESTIONS.length} indikator jawaban`, cardX + 45, chartCardY + 70);
 
   const bars = [
     { label: 'Math', val: pct.MATH, dom: dominant === 'MATH' },
@@ -2855,7 +3006,7 @@ async function renderDocumentPDF(participant) {
   doc.setFontSize(7);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(100, 93, 120);
-  doc.text('Total persentase 100% dari 10 indikator jawaban', margin + 8, y + 16);
+  doc.text(`Total persentase 100% dari ${QUESTIONS.length} indikator jawaban`, margin + 8, y + 16);
 
   const chartBars2 = [
     { label: 'Math', val: pct.MATH, dom: dominant === 'MATH' },
