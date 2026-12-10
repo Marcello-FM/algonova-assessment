@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Algonova Learning Assessment</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="shortcut icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -163,6 +166,11 @@
       box-shadow: 0 2px 8px rgba(84, 0, 220, 0.25);
       flex-shrink: 0;
       overflow: hidden;
+    }
+    .logo-box.has-logo {
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
     }
     .logo-text .brand-name {
       font-size: 15px;
@@ -1147,7 +1155,7 @@
     <header class="app-header">
       <div class="logo-group">
         <div class="logo-box">
-          <img class="site-logo-img" src="logo.png" alt="Logo" style="display:none;width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.onerror=null; this.src='logo.jpg';" onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';" />
+          <img class="site-logo-img" src="logo.png" alt="Logo Algonova" style="display:none;width:100%;height:100%;object-fit:contain;" onerror="this.onerror=null; this.src='logo.jpg';" onload="this.style.display='block'; this.parentElement.classList.add('has-logo'); if(this.nextElementSibling) this.nextElementSibling.style.display='none';" />
           <span class="site-logo-fallback">A</span>
         </div>
         <div class="logo-text">
@@ -1403,7 +1411,7 @@
     <header class="app-header">
       <div class="logo-group">
         <div class="logo-box">
-          <img class="site-logo-img" src="logo.png" alt="Logo" style="display:none;width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.onerror=null; this.src='logo.jpg';" onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';" />
+          <img class="site-logo-img" src="logo.png" alt="Logo Algonova" style="display:none;width:100%;height:100%;object-fit:contain;" onerror="this.onerror=null; this.src='logo.jpg';" onload="this.style.display='block'; this.parentElement.classList.add('has-logo'); if(this.nextElementSibling) this.nextElementSibling.style.display='none';" />
           <span class="site-logo-fallback">A</span>
         </div>
         <div class="logo-text">
@@ -1472,7 +1480,7 @@
     <header class="app-header">
       <div class="logo-group">
         <div class="logo-box">
-          <img class="site-logo-img" src="logo.png" alt="Logo" style="display:none;width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.onerror=null; this.src='logo.jpg';" onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';" />
+          <img class="site-logo-img" src="logo.png" alt="Logo Algonova" style="display:none;width:100%;height:100%;object-fit:contain;" onerror="this.onerror=null; this.src='logo.jpg';" onload="this.style.display='block'; this.parentElement.classList.add('has-logo'); if(this.nextElementSibling) this.nextElementSibling.style.display='none';" />
           <span class="site-logo-fallback">A</span>
         </div>
         <div class="logo-text">
@@ -2573,6 +2581,9 @@ async function renderCanvasJPEG(participant) {
       }
       const dx = logoX + (logoSize - dw) / 2;
       const dy = logoY + (logoSize - dh) / 2;
+      ctx.fillStyle = C_WHITE;
+      roundRect(ctx, logoX - 4, logoY - 4, logoSize + 8, logoSize + 8, 14);
+      ctx.fill();
       ctx.drawImage(logoImg, dx, dy, dw, dh);
     } catch (e) {
       drawCanvasFallbackLogo(ctx, logoX, logoY, logoSize);
@@ -2899,6 +2910,8 @@ async function renderDocumentPDF(participant) {
       const imgX = margin + (20 - imgW) / 2;
       const imgY = 8 + (20 - imgH) / 2;
       const format = (logoImg.src.indexOf('.jpg') !== -1 || logoImg.src.indexOf('.jpeg') !== -1) ? 'JPEG' : 'PNG';
+      doc.setFillColor(255, 255, 255);
+      doc.roundedRect(margin - 1, 7, 22, 22, 3, 3, 'F');
       doc.addImage(logoImg, format, imgX, imgY, imgW, imgH);
       logoDrawn = true;
     } catch (e) {
